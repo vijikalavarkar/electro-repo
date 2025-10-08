@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ElectroNova — Professional Electronics Store</title>
+  <meta name="description" content="ElectroNova — premium electronics, gadgets and accessories. Clean, responsive product showcase and shop landing page." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg), #06101a 80%); color:#e6eef6}
+    a{color:inherit; text-decoration:none}
+
+    /* Container */
+    .container{max-width:1200px; margin:0 auto; padding:32px}
+
+    /* Header / Navbar */
+    header{backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:12px; padding:14px 18px; margin-bottom:28px;}
+    .nav{display:flex; align-items:center; gap:18px}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:44px; height:44px; background:linear-gradient(135deg,var(--accent), #7c3aed); border-radius:10px; display:grid; place-items:center; font-weight:700;}
+    .brand h1{font-size:18px; margin:0}
+    nav{margin-left:auto}
+    .nav a{margin-left:18px; font-weight:600; color:var(--muted)}
+    .cta{background:linear-gradient(90deg,var(--accent), #7c3aed); color:#03121a; padding:10px 14px; border-radius:10px; font-weight:700}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1fr 420px; gap:28px; align-items:center; margin-bottom:28px}
+    .hero .left h2{font-size:36px; margin:0 0 10px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .search{display:flex; gap:8px}
+    .search input{flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:var(--glass); color:inherit}
+    .search button{padding:12px 14px; border-radius:10px; border:none; background:var(--accent); font-weight:700}
+
+    .promo-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:14px; padding:18px; box-shadow: 0 6px 18px rgba(2,6,23,0.6);}
+    .promo-card h3{margin:0 0 8px}
+    .specs{display:flex; gap:8px; color:var(--muted); font-size:14px}
+
+    /* Categories */
+    .cats{display:flex; gap:10px; margin:22px 0}
+    .cat{padding:10px 12px; background:var(--card); border-radius:10px; color:var(--muted); font-weight:600}
+
+    /* Products grid */
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:160px; border-radius:10px; background:linear-gradient(135deg,#0b1220, rgba(255,255,255,0.02)); display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--muted)}
+    .card h4{margin:12px 0 6px}
+    .price{font-weight:800}
+    .rating{color:var(--muted); font-size:13px}
+    .card-footer{display:flex; justify-content:space-between; align-items:center; margin-top:12px}
+    .btn-sm{padding:8px 12px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.04); font-weight:700}
+
+    /* Footer */
+    footer{margin-top:34px; padding:22px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .footer-grid{display:flex; gap:24px; justify-content:space-between}
+    .muted{color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .nav a{display:none}
+      .grid{grid-template-columns:1fr}
+      .container{padding:18px}
+    }
+
+    /* Simple utility */
+    .pill{padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.03); color:var(--muted); font-weight:700}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">EN</div>
+          <div>
+            <h1>ElectroNova</h1>
+            <div class="muted" style="font-size:12px">Premium electronics & accessories</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a class="cta" href="#products">Shop Now</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <h2>Vijeth Kalavarkar</h2>
+        <p>Explore our curated collection of electronics — from noise-cancelling headphones to smart home gear. Free shipping on orders over $99.</p>
+
+        <div class="search" role="search" aria-label="Search products">
+          <input type="search" placeholder="Search headphones, chargers, cameras..." />
+          <button>Search</button>
+        </div>
+
+        <div class="cats" aria-hidden>
+          <div class="cat">Headphones</div>
+          <div class="cat">Smart Home</div>
+          <div class="cat">Cameras</div>
+          <div class="cat">Accessories</div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:6px">
+          <div class="pill">30-day returns</div>
+          <div class="pill">2-year warranty</div>
+        </div>
+      </div>
+
+      <aside class="promo-card">
+        <h3>Featured — NovaSound Pro X</h3>
+        <p class="muted">Active Noise Cancellation • 40h battery • Wireless Charging</p>
+        <div class="specs">
+          <div>Free delivery</div>
+          <div>|</div>
+          <div>24-mo warranty</div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px">
+          <button class="cta">Buy Now</button>
+          <button class="btn-sm">View Specs</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="products">
+      <h3 style="margin-bottom:12px">Popular products</h3>
+      <div class="grid">
+        <!-- Product 1 -->
+        <article class="card">
+          <div class="thumb">🎧</div>
+          <h4>NovaSound Pro X</h4>
+          <div class="muted">Over-ear • ANC</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$199</div>
+              <div class="rating">★★★★☆ (1,254)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="card">
+          <div class="thumb">📷</div>
+          <h4>AeroCam 4K</h4>
+          <div class="muted">Compact action camera</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$249</div>
+              <div class="rating">★★★★★ (842)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="card">
+          <div class="thumb">🏠</div>
+          <h4>SmartHub Mini</h4>
+          <div class="muted">Control your smart home</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$69</div>
+              <div class="rating">★★★★☆ (3,412)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="card">
+          <div class="thumb">🔋</div>
+          <h4>ChargePro 120W</h4>
+          <div class="muted">GaN Fast Charger</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$49</div>
+              <div class="rating">★★★★☆ (967)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="card">
+          <div class="thumb">⌚</div>
+          <h4>PulseBand S3</h4>
+          <div class="muted">Fitness & sleep tracking</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$129</div>
+              <div class="rating">★★★★☆ (2,132)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="card">
+          <div class="thumb">🖥️</div>
+          <h4>EdgeView 24" Monitor</h4>
+          <div class="muted">IPS • 144Hz</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
+            <div>
+              <div class="price">$279</div>
+              <div class="rating">★★★★☆ (401)</div>
+            </div>
+            <div>
+              <button class="btn-sm">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>ElectroNova</strong>
+          <div class="muted" style="margin-top:6px">Leading the way in smart electronics.</div>
+        </div>
+        <div class="muted">
+          <div><strong>Support</strong></div>
+          <div style="margin-top:8px">Help Center • Shipping • Returns</div>
+        </div>
+        <div class="muted">
+          <div><strong>Company</strong></div>
+          <div style="margin-top:8px">About • Careers • Press</div>
+        </div>
+        <div>
+          <div><strong>Contact</strong></div>
+          <div class="muted" style="margin-top:8px">hello@electronova.com</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; text-align:center; color:var(--muted); font-size:13px">© <span id="year"></span> ElectroNova — All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script>
+    // small script for dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
